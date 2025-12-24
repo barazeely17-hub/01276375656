@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى مروة</title>
+    <style>
+        /* إعدادات الخلفية */
+        body {
+            background-color: #6a1b9a; /* بنفسجي غامق ملكي */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        /* المربع الأبيض */
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 320px;
+            z-index: 1;
+        }
+
+        /* شكل القلب */
+        .heart {
+            color: #e91e63;
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* التصميمات المدخلات */
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            text-align: center;
+            outline: none;
+            font-size: 16px;
+        }
+
+        /* الأزرار */
+        .btn {
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-confirm { background-color: #6a1b9a; color: white; }
+        .btn-cancel { background-color: #bbb; color: white; }
+        .btn:hover { opacity: 0.8; }
+
+        /* العناصر المخفية */
+        .hidden { display: none !important; }
+
+        /* نص الرسالة النهائية */
+        .message-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #4a148c;
+            font-weight: bold;
+        }
+
+        .date {
+            display: block;
+            margin-top: 20px;
+            font-size: 20px;
+            color: #e91e63;
+        }
+
+        /* تذييل الصفحة (توقيعك) */
+        footer {
+            margin-top: 20px;
+            color: white;
+            text-align: center;
+            font-size: 14px;
+        }
+        .designer-name {
+            font-weight: bold;
+            font-size: 18px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="step1" class="card">
+        <div class="heart">❤️</div>
+        <input type="password" id="passInput" placeholder="أدخلي كلمة السر">
+        <button class="btn btn-confirm" onclick="verifyPassword()">موافق</button>
+    </div>
+
+    <div id="step2" class="card hidden">
+        <div class="heart">❓</div>
+        <h3>هل أنتي مستعدة لفتح الرسالة؟</h3>
+        <button class="btn btn-confirm" onclick="showFinalMessage()">موافق</button>
+        <button class="btn btn-cancel" onclick="location.reload()">إلغاء</button>
+    </div>
+
+    <div id="step3" class="card hidden" style="width: 85%; max-width: 500px;">
+        <div class="heart">💖</div>
+        <div class="message-content">
+            <p>حبيت أبدأ السنة بيكي</p>
+            <p>كل سنة وأنتي طيبة</p>
+            <p>"مع إشراقة العام الجديد، أتمنى لكم سنة مليئة بالإنجازات والنجاحات المستمرة. كل عام وأنتم بخير."</p>
+            <p>"أطيب التهاني بمناسبة حلول السنة الجديدة، جعلها الله سنة خير وبركة وعطاء عليكم وعلى عائلاتكم الكريمة."</p>
+            <p>"نتمنى لكم عاماً يزدهر بالفرص ويحمل في طياته السعادة والسلام."</p>
+            <span class="date">1 / 1 / 2026</span>
+        </div>
+    </div>
+
+    <footer>
+        مصمم الموقع: <span class="designer-name">يـــــاســيــن</span>
+        <br>
+        01276375656
+    </footer>
+
+    <script>
+        function verifyPassword() {
+            const pass = document.getElementById('passInput').value;
+            if (pass === "marwa") {
+                document.getElementById('step1').classList.add('hidden');
+                document.getElementById('step2').classList.remove('hidden');
+            } else {
+                alert("كلمة السر خاطئة!");
+            }
+        }
+
+        function showFinalMessage() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
